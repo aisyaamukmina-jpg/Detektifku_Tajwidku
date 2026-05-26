@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pusat Pembelajaran Detektif Tajwid</title>
+
+    <!-- File CSS utama -->
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        /* ================= HEADER ================= */
+
+        .learning-header{
+            background: var(--primary);
+            color: white;
+            padding: 60px 20px;
+        }
+
+        .learning-header h1{
+            margin-bottom: 15px;
+        }
+
+        /* ================= LAYOUT LMS ================= */
+
+        .learning-layout{
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* ================= SIDEBAR ================= */
+
+        .sidebar{
+            width: 300px;
+            background: var(--card);
+            border-right: 1px solid #ddd;
+            padding: 20px;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .sidebar h3{
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .sidebar ul{
+            list-style: none;
+        }
+
+        .sidebar li{
+            margin-bottom: 15px;
+        }
+
+        .sidebar a{
+            text-decoration: none;
+            color: var(--text);
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover{
+            color: var(--secondary);
+        }
+
+        .subbab{
+            margin-left: 15px;
+            margin-top: 10px;
+        }
+
+        .subbab li{
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        /* ================= CONTENT ================= */
+
+        .learning-content{
+            flex: 1;
+            padding: 40px;
+        }
+
+        .content-card{
+            background: var(--card);
+            padding: 30px;
+            border-radius: 14px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .content-card h2{
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .content-card h3{
+            color: var(--secondary);
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        .content-card p{
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .content-card ul{
+            margin-left: 20px;
+            margin-bottom: 20px;
+        }
+
+        .content-card li{
+            margin-bottom: 10px;
+        }
+
+        /* ================= BOX PENTING ================= */
+
+        .note-box{
+            background: #fff6d8;
+            border-left: 5px solid var(--accent);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        /* ================= ARABIC ================= */
+
+        .arabic-text{
+            direction: rtl;
+            text-align: right;
+            font-size: 28px;
+            margin: 20px 0;
+            color: var(--primary);
+        }
+
+        /* ================= IMAGE ================= */
+
+        .content-image{
+            width: 100%;
+            border-radius: 12px;
+            margin-top: 20px;
+            object-fit: cover;
+            max-height: 400px;
+        }
+
+        .image-fallback{
+            display: none;
+            background: #ddd;
+            padding: 40px;
+            text-align: center;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        /* ================= VIDEO ================= */
+
+        .video-wrapper{
+            position: relative;
+            width: 100%;
+            padding-top: 56.25%;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+
+        .video-wrapper iframe{
+            position: absolute;
+            top:0;
+            left:0;
+            width:100%;
+            height:100%;
+            border:none;
+        }
+
+        /* ================= MOBILE ================= */
+
+        .sidebar-toggle{
+            display: none;
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+
+        @media(max-width:900px){
+
+            .learning-layout{
+                flex-direction: column;
+            }
+
+            .sidebar{
+                width: 100%;
+                height: auto;
+                position: relative;
+                border-right: none;
+                border-bottom: 1px solid #ddd;
+            }
+
+            .learning-content{
+                padding: 20px;
+            }
+
+            .sidebar-toggle{
+                display: block;
+            }
+
+            .sidebar-content{
+                display: none;
+            }
+
+            .sidebar.active .sidebar-content{
+                display: block;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<header class="learning-header">
+
+    <div class="container">
+
+        <h1>Pusat Pembelajaran Detektif Tajwid</h1>
+
+        <p>
+            Halaman ini berisi materi pembelajaran tajwid
+            mengenai Qolqolah, Tafkhim, dan Tarqiq
+            yang disusun secara sistematis dan mudah dipahami.
+        </p>
+
+    </div>
+
+</header>
+
+<!-- ================= LAYOUT LMS ================= -->
+
+<section class="learning-layout">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <button class="sidebar-toggle" id="sidebarToggle">
+            ☰ Daftar Materi
+        </button>
+
+        <div class="sidebar-content">
+
+            <h3>Daftar Materi</h3>
+
+            <ul>
+
+                <li>
+                    <a href="#qolqolah">Qolqolah</a>
+
+                    <ul class="subbab">
+                        <li><a href="#sughro">Qolqolah Sughro</a></li>
+                        <li><a href="#kubro">Qolqolah Kubro</a></li>
+                    </ul>
+                </li>
+
+                <li>
+                    <a href="#tafkhim-tarqiq">Tafkhim dan Tarqiq</a>
+
+                    <ul class="subbab">
+                        <li><a href="#tafkhim">Tafkhim</a></li>
+                        <li><a href="#tarqiq">Tarqiq</a></li>
+                    </ul>
+                </li>
+
+                <li>
+                    <a href="#video">Video Pembelajaran</a>
+                </li>
+
+            </ul>
+
+        </div>
+
+    </aside>
+
+    <!-- ================= CONTENT ================= -->
+
+    <main class="learning-content">
+
+        <!-- ================= INTRO ================= -->
+
+        <section class="content-card">
+
+            <h2>Materi Tajwid: Qolqolah, Tafkhim, dan Tarqiq</h2>
+
+            <p>
+                Materi ini membahas hukum bacaan Qolqolah,
+                serta cara membaca huruf secara tebal (tafkhim)
+                dan tipis (tarqiq) dalam ilmu tajwid.
+            </p>
+
+            <img
+                src="https://i.ibb.co.com/tTFQFKSk/Poster-Makharijul-Huruf.png"
+                alt="Belajar Huruf Hijaiyah"
+                class="content-image"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+            >
+
+            <div class="image-fallback">
+                Gambar belum ditambahkan
+            </div>
+
+        </section>
+
+        <!-- ================= QOLQOLAH ================= -->
+
+        <section class="content-card" id="qolqolah">
+
+            <h2>Qolqolah</h2>
+
+            <p>
+                Qolqolah secara bahasa berarti getaran atau pantulan.
+                Secara istilah adalah membunyikan huruf tertentu
+                dengan suara tambahan (pantulan)
+                karena huruf tersebut sukun atau diwaqafkan.
+            </p>
+
+            <div class="note-box">
+
+                <strong>Huruf Qolqolah:</strong>
+
+                <p class="arabic-text">
+                    ق ط ب ج د
+                </p>
+
+                <p>
+                    Sering disingkat:
+                    <strong>Qutbu Jadin</strong> atau
+                    <strong>Baju Ditoko</strong>
+                </p>
+
+            </div>
+
+            <!-- QOLQOLAH SUGHRO -->
+
+            <div id="sughro">
+
+                <h3>a) Qolqolah Sughro</h3>
+
+                <p>
+                    Terjadi jika huruf qalqalah bersukun asli
+                    dan berada di tengah kata.
+                    Pantulannya tidak terlalu kuat.
+                </p>
+
+                <h4>Contoh:</h4>
+
+                <ul>
+                    <li>
+                        <span class="arabic-text">یَقۡطَعُوۡنَ</span>
+                        (Yaq-tho'uun)
+                    </li>
+
+                    <li>
+                        <span class="arabic-text">یَدۡخُلُوۡنَ</span>
+                        (Yad-khuluun)
+                    </li>
+                </ul>
+
+            </div>
+
+            <!-- QOLQOLAH KUBRO -->
+
+            <div id="kubro">
+
+                <h3>b) Qolqolah Kubro</h3>
+
+                <p>
+                    Terjadi jika huruf qalqalah berada di akhir kalimat
+                    karena dibaca waqaf (berhenti).
+                    Pantulannya lebih kuat dan jelas.
+                </p>
+
+                <h4>Contoh:</h4>
+
+                <ul>
+                    <li>
+                        <span class="arabic-text">
+                            مِنۡ وَرَآئِهِمۡ مُحِیۡطٌ
+                        </span>
+                        (Muhii-th)
+                    </li>
+
+                    <li>
+                        <span class="arabic-text">
+                            لَہَبٍ وَّ تَبَّ
+                        </span>
+                        (Wa tabb)
+                    </li>
+                </ul>
+
+                <div class="note-box">
+                    Jika terdapat tasydid seperti pada kata
+                    <strong>"Tabb"</strong>,
+                    maka pantulan ditekan sejenak
+                    lalu dilepaskan.
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ================= TAFKHIM TARQIQ ================= -->
+
+        <section class="content-card" id="tafkhim-tarqiq">
+
+            <h2>Tafkhim dan Tarqiq</h2>
+
+            <p>
+                Dalam ilmu tajwid,
+                hukum ini membahas cara membaca huruf
+                secara tebal atau tipis,
+                khususnya pada huruf Ra (ر)
+                dan Lam pada lafadz Allah.
+            </p>
+
+            <!-- TAFKHIM -->
+
+            <div id="tafkhim">
+
+                <h3>a) Tafkhim (Tebal)</h3>
+
+                <p>
+                    Tafkhim berarti menebalkan suara
+                    dengan mengangkat pangkal lidah
+                    ke langit-langit mulut.
+                </p>
+
+                <h4>Huruf Isti'la:</h4>
+
+                <p class="arabic-text">
+                    خ ص ض ط ظ غ ق
+                </p>
+
+                <p>
+                    Semua huruf tersebut selalu dibaca tebal.
+                </p>
+
+                <h4>Contoh:</h4>
+
+                <ul>
+                    <li>رَسُولُ اللهِ → Rasululloh</li>
+                    <li>عَبْدُ اللهِ → Abdulloh</li>
+                </ul>
+
+                <div class="note-box">
+                    Huruf Lam pada lafadz Allah dibaca tebal
+                    jika sebelumnya terdapat fathah atau dhammah.
+                </div>
+
+            </div>
+
+            <!-- TARQIQ -->
+
+            <div id="tarqiq">
+
+                <h3>b) Tarqiq (Tipis)</h3>
+
+                <p>
+                    Tarqiq berarti menipiskan suara
+                    dengan menurunkan pangkal lidah.
+                </p>
+
+                <h4>Contoh:</h4>
+
+                <ul>
+                    <li>Bismillah → suara "la" dibaca tipis</li>
+                    <li>Ra berharakat kasrah → Ri</li>
+                </ul>
+
+                <div class="note-box">
+                    Huruf Lam pada lafadz Allah dibaca tipis
+                    jika sebelumnya terdapat harakat kasrah.
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ================= VIDEO ================= -->
+
+        <section class="content-card" id="video">
+
+            <h2>Video Pembelajaran</h2>
+
+            <p>
+                Berikut video pembelajaran tambahan
+                mengenai tajwid dan cara membaca Al-Qur’an.
+            </p>
+
+            <div class="video-wrapper">
+
+                <iframe
+                    src="https://www.youtube.com/embed/4powvv57gdY"
+                    title="Video Pembelajaran Tajwid"
+                    allowfullscreen>
+                </iframe>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</section>
+
+<!-- ================= SCRIPT ================= -->
+
+<script>
+
+    // ================= TOGGLE SIDEBAR MOBILE =================
+
+    const sidebarToggle = document.getElementById("sidebarToggle");
+    const sidebar = document.getElementById("sidebar");
+
+    sidebarToggle.addEventListener("click", function(){
+
+        sidebar.classList.toggle("active");
+
+    });
+
+    // ================= SMOOTH SCROLL =================
+
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+
+        link.addEventListener("click", function(e){
+
+            e.preventDefault();
+
+            const target = document.querySelector(this.getAttribute("href"));
+
+            target.scrollIntoView({
+                behavior: "smooth"
+            });
+
+        });
+
+    });
+
+</script>
+
+</body>
+</html>
